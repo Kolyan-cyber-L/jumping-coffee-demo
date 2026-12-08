@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Jumping Coffee — Дизайн-токены, базовый reset и утилиты
+   ========================================================================== */
+
+:root {
+  /* Бумага и поверхности */
+  --bg: #F6F2EA;
+  --surface: #FDFBF7;
+  --surface-alt: #EFE9DC;
+  --surface-hover: #F2ECE0;
+
+  /* Текст */
+  --text: #1E1714;
+  --text-muted: #5C5148;
+  --text-inverse: #FDFBF7;
+  --text-inverse-muted: rgba(253, 251, 247, 0.8);
+
+  /* Фирменный чернильно-синий акцент */
+  --accent: #2E4273;
+  --accent-hover: #213056;
+  --accent-active: #182442;
+  --accent-soft: rgba(46, 66, 115, 0.08);
+  --accent-softer: rgba(46, 66, 115, 0.045);
+
+  /* Крафт */
+  --craft: #CBB58E;
+  --craft-soft: #E8DCC7;
+  --craft-ink: #7A5C30;
+
+  /* Границы */
+  --border: rgba(46, 66, 115, 0.16);
+  --border-strong: rgba(46, 66, 115, 0.36);
+  --border-inverse: rgba(253, 251, 247, 0.26);
+
+  /* Статусы */
+  --success: #235D3A;
+  --success-bg: #E5F0E8;
+  --error: #A62B2B;
+  --error-bg: #F9E6E6;
+
+  /* Типографика */
+  --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Literata', Georgia, 'Times New Roman', serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.65vw, 1.5rem);
+  --text-2xl: clamp(1.625rem, 1.35rem + 1.25vw, 2.25rem);
+  --text-3xl: clamp(2.125rem, 1.65rem + 2.2vw, 3.25rem);
+  --text-hero: clamp(2.35rem, 1.75rem + 3vw, 4.15rem);
+
+  /* Геометрия и отступы */
+  --container-max: 1180px;
+  --container-pad: clamp(1rem, 3.5vw, 2rem);
+  --section-py: clamp(3.5rem, 7vw, 6rem);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Тени (мягкие бумажные, без неоновой резкости) */
+  --shadow-xs: 0 1px 2px rgba(30, 23, 20, 0.05);
+  --shadow-sm: 0 6px 18px -6px rgba(30, 23, 20, 0.08), 0 1px 3px rgba(46, 66, 115, 0.06);
+  --shadow-md: 0 14px 34px -12px rgba(30, 23, 20, 0.12), 0 2px 6px rgba(46, 66, 115, 0.07);
+  --shadow-lg: 0 24px 52px -18px rgba(24, 36, 66, 0.22);
+
+  /* Анимации */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 520ms;
+
+  /* Слои */
+  --z-header: 40;
+  --z-drawer-backdrop: 70;
+  --z-drawer: 80;
+  --z-toast: 100;
+  --z-paper-grain: 110;
+}
+
+/* Базовый Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--text);
+  background-color: var(--bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Тонкая тактильная бумажная SVG-фактура поверх страницы */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-paper-grain);
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+p, figure {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Доступный фокус */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Пропуск навигации для клавиатуры */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-weight: 600;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Утилиты */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Защита от переполнения в flex/grid */
+.min-w-0 {
+  min-width: 0;
+}
+
+/* Плавное появление секций при скролле (активно только когда JS загрузился) */
+html.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+html.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Отключение анимаций по настройкам пользователя */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html.js-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
